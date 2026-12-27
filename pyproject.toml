@@ -1,7 +1,7 @@
 [project]
 name = "atlas-mcp-citations"
 version = "0.1.0"
-description = "Atlas MCP citations server — verify_citation tool for corpus grounding"
+description = "Document Research MCP citations server — verify_citation tool for corpus grounding"
 requires-python = ">=3.12"
 dependencies = [
     "mcp==1.27.1",

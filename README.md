@@ -1,6 +1,6 @@
-# atlas-mcp-citations
+# Document Research Citations Server
 
-MCP server that verifies cited sources against the Atlas ingested corpus. Built with the official Python `mcp` SDK (FastMCP server interface, Streamable HTTP transport), Python 3.12 asyncio, and deployed as a standalone K8s service on AKS.
+MCP server that verifies cited sources against the Document Research ingested corpus. Built with the official Python `mcp` SDK (FastMCP server interface, Streamable HTTP transport), Python 3.12 asyncio, and deployed as a standalone K8s service on AKS.
 
 ## Tool Contract
 
@@ -24,7 +24,7 @@ verify_citation(source_id: str, claim: str) -> {exists: bool, snippet: str | nul
 
 ## Role in Citation Enforcement
 
-`atlas-mcp-citations` is called at two points in the Atlas pipeline:
+`atlas-mcp-citations` is called at two points in the Document Research pipeline:
 
 1. **Gateway post-guardrail** — after a response is generated, the gateway's citation enforcement step calls `verify_citation` for each claimed `source_id`. Responses referencing non-existent sources are rejected or flagged.
 2. **Agent runtime** — agents may call `verify_citation` proactively to validate sources before including them in a response.

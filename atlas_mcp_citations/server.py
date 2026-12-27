@@ -1,4 +1,4 @@
-"""Atlas MCP citations server.
+"""Document Research MCP citations server.
 
 Exposes the ``verify_citation`` tool via FastMCP / Streamable HTTP.
 Backend clients (ES, Qdrant) are injected via the ``_service`` module-level
@@ -22,7 +22,7 @@ from atlas_mcp_citations.protocols import ESCorpusClient, QdrantCorpusClient
 # port is reachable across the container boundary.
 mcp: FastMCP = FastMCP(
     "atlas-mcp-citations",
-    instructions="Verify that a source_id exists in the Atlas ingested corpus.",
+    instructions="Verify that a source_id exists in the Document Research ingested corpus.",
     host=os.environ.get("FASTMCP_HOST", "127.0.0.1"),
     port=int(os.environ.get("FASTMCP_PORT", "8000")),
 )
@@ -51,7 +51,7 @@ def _get_service() -> CitationService:
 
 @mcp.tool()
 async def verify_citation(source_id: str, claim: str) -> dict[str, object]:
-    """Verify that a source_id exists in the Atlas ingested corpus.
+    """Verify that a source_id exists in the Document Research ingested corpus.
 
     Checks the corpus via Elasticsearch and Qdrant (payload filter on
     source_id).  Returns the first matching chunk's text as ``snippet``.
